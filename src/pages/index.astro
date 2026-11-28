@@ -1,12 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
 import site from '../content/site.json';
 import specials from '../content/specials.json';
 import story from '../content/story.json';
+import heroImg from '../assets/photos/hero.jpg';
+import kitchenImg from '../assets/photos/kitchen.jpg';
 ---
-<Base padded={false}>
-  <section class="hero" style={`--hero-img: url('${site.heroImage}')`}>
-    <div class="hero__scrim"></div>
+<Base>
+  <section class="hero">
+    <Figure src={heroImg} alt="A kale Caesar with bacon and shaved parmesan" priority scrim="full"
+      sizes="100vw" widths={[640, 960, 1280, 1600, 1920, 2400]} class="hero__bg" />
     <div class="wrap hero__in">
       <p class="eyebrow hero__eyebrow">Restaurant · Southwest Calgary</p>
       <h1 class="h1 hero__title">Chef-led cooking with what Alberta farmers grow.</h1>
@@ -35,9 +39,11 @@ import story from '../content/story.json';
   )}
 
   <section class="section wrap">
-    <div class="grid">
-      <div class="c-1-4"><p class="eyebrow">The kitchen</p></div>
-      <div class="c-5-12">
+    <div class="grid kitchen">
+      <Figure src={kitchenImg} alt="A cook finishing broccoli with a squeeze of lime" scrim="side"
+        sizes="(min-width: 800px) 42vw, 100vw" widths={[480, 720, 1080]} class="c-1-5 kitchen__img" />
+      <div class="c-7-12b kitchen__body">
+        <p class="eyebrow">The kitchen</p>
         <p class="h2 lede">{story.intro}</p>
         <a class="link" href="/story/">Meet Varun and our farmers</a>
       </div>
@@ -69,8 +75,8 @@ import story from '../content/story.json';
 </script>
 
 <style>
-  .hero { position: relative; min-height: min(88vh, 760px); display: flex; align-items: flex-end; background: var(--hero-img) center / cover no-repeat, var(--bg); }
-  .hero__scrim { position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent) 0%, color-mix(in srgb, var(--bg) 45%, transparent) 45%, color-mix(in srgb, var(--bg) 30%, transparent) 100%); }
+  .hero { position: relative; min-height: min(90vh, 820px); display: flex; align-items: flex-end; isolation: isolate; }
+  .hero :global(.hero__bg) { position: absolute; inset: 0; z-index: -1; }
   .hero__in { position: relative; padding-block: var(--s10) var(--s10); display: grid; gap: var(--s3); }
   .hero__eyebrow { margin: 0; }
   .hero__title { max-width: 18ch; }
@@ -79,8 +85,12 @@ import story from '../content/story.json';
   .hero__today::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); }
   .hero__cta { margin-top: var(--s1); }
 
-  .lede { max-width: 28ch; margin-bottom: var(--s3); }
+  .kitchen { align-items: center; row-gap: var(--s5); }
+  .kitchen :global(.kitchen__img) { border-radius: 14px; aspect-ratio: 4 / 5; }
+  @media (min-width: 800px) { .kitchen :global(.kitchen__img) { aspect-ratio: 3 / 4; } }
+  .lede { max-width: 26ch; margin-bottom: var(--s3); }
   .link { text-decoration: underline; text-decoration-color: var(--saffron); text-underline-offset: 0.25em; }
+
   .specials { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
   .specials li { border-bottom: 1px solid var(--rule); padding-bottom: var(--s2); }
   .specials__head { display: flex; justify-content: space-between; gap: var(--s2); align-items: baseline; }

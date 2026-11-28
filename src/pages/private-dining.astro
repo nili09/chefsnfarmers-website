@@ -1,9 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
 import pd from '../content/private-dining.json';
+import pdImg from '../assets/photos/private-dining.jpg';
 ---
 <Base title="Private dining and catering" description="Private dining, group events and catering from Chefs N Farmers in Calgary." current="/private-dining/">
-  <section class="wrap page-head"><div class="grid"><h1 class="display c-1-8">Private dining and catering</h1></div></section>
+  <section class="pd-hero">
+    <Figure src={pdImg} alt="Pan-seared fish with mashed potato and glazed vegetables" priority scrim="full"
+      sizes="100vw" widths={[640, 960, 1280, 1600, 2000]} class="pd-hero__bg" />
+    <div class="wrap pd-hero__in">
+      <h1 class="display">Private dining & catering</h1>
+    </div>
+  </section>
+
   <section class="section wrap">
     <div class="grid">
       <div class="c-1-4">
@@ -40,5 +49,8 @@ import pd from '../content/private-dining.json';
   </section>
 </Base>
 <style>
+  .pd-hero { position: relative; min-height: min(56vh, 440px); display: flex; align-items: flex-end; isolation: isolate; }
+  .pd-hero :global(.pd-hero__bg) { position: absolute; inset: 0; z-index: -1; }
+  .pd-hero__in { position: relative; padding-block: var(--s10) var(--s8); }
   .pd__options { list-style: none; padding: 0; margin: var(--s4) 0 0; display: grid; gap: var(--s4); }
 </style>
