@@ -47,6 +47,9 @@ em, i { font-style: italic; }
 .section { padding-block: var(--section-pad); border-top: 1px solid var(--rule); }
 .section:first-of-type { border-top: 0; }
 .page-head { padding-block: var(--page-head-pad) var(--s6); }
+/* A section right after a page title shouldn't stack its own top padding and rule
+   on top of the title's bottom padding — that created a large empty band. */
+.page-head + .section { padding-top: 0; border-top: 0; }
 
 /* Buttons */
 .btn {

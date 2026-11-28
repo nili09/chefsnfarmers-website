@@ -4,12 +4,14 @@ import Figure from '../components/Figure.astro';
 import site from '../content/site.json';
 import specials from '../content/specials.json';
 import story from '../content/story.json';
-import heroImg from '../assets/photos/hero.jpg';
+import heroImg from '../assets/photos/exterior-night.jpg';
 import kitchenImg from '../assets/photos/kitchen.jpg';
+import brunchEggs from '../assets/photos/brunch-eggs.jpg';
+import brunchToast from '../assets/photos/brunch-toast.jpg';
 ---
 <Base>
   <section class="hero">
-    <Figure src={heroImg} alt="A kale Caesar with bacon and shaved parmesan" priority scrim="full"
+    <Figure src={heroImg} alt="The Chefs N Farmers patio lit up at dusk in southwest Calgary" priority scrim="full"
       sizes="100vw" widths={[640, 960, 1280, 1600, 1920, 2400]} class="hero__bg" />
     <div class="wrap hero__in">
       <p class="eyebrow hero__eyebrow">Restaurant · Southwest Calgary</p>
@@ -46,6 +48,23 @@ import kitchenImg from '../assets/photos/kitchen.jpg';
         <p class="eyebrow">The kitchen</p>
         <p class="h2 lede">{story.intro}</p>
         <a class="link" href="/story/">Meet Varun and our farmers</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="grid brunch">
+      <div class="c-1-5 brunch__body">
+        <p class="eyebrow">Weekends</p>
+        <p class="h2 lede">Brunch on Saturday and Sunday mornings, from 8:30.</p>
+        <p class="muted">Eggs any way, hash, good bacon and sourdough, or avocado toast with a soft fried egg. Come in before the day gets going.</p>
+        <a class="link" href="/menu/#brunch">See the brunch menu</a>
+      </div>
+      <div class="c-7-12b brunch__imgs">
+        <Figure src={brunchEggs} alt="Fried eggs, hash and bacon with buttered toast" scrim="none"
+          sizes="(min-width: 800px) 25vw, 50vw" widths={[360, 540, 720]} class="brunch__img" />
+        <Figure src={brunchToast} alt="Avocado toast topped with soft fried eggs" scrim="none"
+          sizes="(min-width: 800px) 25vw, 50vw" widths={[360, 540, 720]} class="brunch__img" />
       </div>
     </div>
   </section>
@@ -112,6 +131,11 @@ import kitchenImg from '../assets/photos/kitchen.jpg';
   .kitchen :global(.kitchen__img) { border-radius: 14px; aspect-ratio: 4 / 5; }
   @media (min-width: 800px) { .kitchen :global(.kitchen__img) { aspect-ratio: 3 / 4; } }
   .lede { max-width: 26ch; margin-bottom: var(--s3); }
+
+  .brunch { align-items: center; row-gap: var(--s5); }
+  .brunch__body .lede { margin-bottom: var(--s2); }
+  .brunch__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter-inner); }
+  .brunch :global(.brunch__img) { border-radius: 14px; aspect-ratio: 4 / 5; }
   .link { text-decoration: underline; text-decoration-color: var(--saffron); text-underline-offset: 0.25em; }
 
   .specials { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }

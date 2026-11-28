@@ -2,19 +2,23 @@
 import Base from '../layouts/Base.astro';
 import site from '../content/site.json';
 import { fmtRanges } from '../lib/hours.js';
+import Figure from '../components/Figure.astro';
+import exteriorDay from '../assets/photos/exterior-day.jpg';
 ---
 <Base title="Book a table" description="Request a table at Chefs N Farmers in southwest Calgary." current="/book/">
   <section class="wrap page-head"><h1 class="display">Book a table</h1></section>
   <section class="section wrap">
     <div class="grid">
-      <div class="c-1-4">
+      <div class="c-1-5">
         <p>Send us a request and we'll confirm by email or phone. For a party of 8 or more, or for the same day, please call us at <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a>.</p>
         <p class="eyebrow">Hours</p>
         <dl class="mini-hours">
           {site.hours.map((d) => (<div><dt>{d.day}</dt><dd>{fmtRanges(d.open)}</dd></div>))}
         </dl>
+        <Figure src={exteriorDay} alt="The front of Chefs N Farmers in southwest Calgary" scrim="none"
+          sizes="(min-width: 800px) 40vw, 100vw" widths={[480, 720, 1080]} class="book__photo" />
       </div>
-      <div class="c-5-12">
+      <div class="c-7-12b">
         <form class="form" method="post" action="/api/reserve" data-ajax>
           <div class="row">
             <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name" /></div>
@@ -43,4 +47,5 @@ import { fmtRanges } from '../lib/hours.js';
   .mini-hours { display: grid; gap: 4px; }
   .mini-hours div { display: flex; justify-content: space-between; gap: var(--s2); font-size: var(--small); }
   .mini-hours dt, .mini-hours dd { margin: 0; } .mini-hours dd { color: var(--ink-2); }
+  .book__photo { border-radius: 14px; aspect-ratio: 3 / 2; margin-top: var(--s4); }
 </style>
