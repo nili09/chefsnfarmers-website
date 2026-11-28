@@ -1,0 +1,44 @@
+# Guardrail: a change from Varun that touches code, design or config must come through Nilesh.
+# It fails the PR unless the PR author is Nilesh or the PR carries the "approved-by-nilesh" label.
+name: Content-only guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check which files changed
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Owners and the approval label bypass the guard.
+          OWNERS="nili09"
+          if echo ",$OWNERS," | grep -q ",$AUTHOR,"; then
+            echo "PR by owner $AUTHOR — guard not needed."; exit 0
+          fi
+          if echo ",$LABELS," | grep -q ",approved-by-nilesh,"; then
+            echo "PR carries approved-by-nilesh label — allowed."; exit 0
+          fi
+          CHANGED="$(git diff --name-only "$BASE" "$HEAD")"
+          echo "Changed files:"; echo "$CHANGED"
+          # Allow only content, public images (not brand/redirects/headers), and this guard list.
+          BLOCKED="$(echo "$CHANGED" | grep -vE '^src/content/|^public/(images|photos|uploads)/' || true)"
+          if [ -n "$BLOCKED" ]; then
+            echo "::error::This PR changes files outside content. A design or code change needs Nilesh."
+            echo "$BLOCKED" | sed 's/^/  blocked: /'
+            exit 1
+          fi
+          echo "Content-only change — allowed."

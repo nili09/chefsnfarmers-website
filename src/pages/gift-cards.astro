@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+---
+<Base title="Gift cards" description="Gift cards for Chefs N Farmers in Calgary." current="">
+  <section class="wrap page-head"><h1 class="display">Gift cards</h1></section>
+  <section class="section wrap"><div class="grid"><div class="c-5-12">
+    <p class="h2">A dinner at Chefs N Farmers makes a good gift.</p>
+    <p>Online gift cards are on the way. For now, call us at <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a> or ask on your next visit and we'll set one up.</p>
+    <div class="actions"><a class="btn btn--primary" href="/book/">Book a table</a></div>
+  </div></div></section>
+</Base>
+<style>.page-head { padding-block: var(--s8) var(--s4); }</style>

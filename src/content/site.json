@@ -1,0 +1,29 @@
+{
+  "name": "Chefs N Farmers",
+  "tagline": "Chef-led cooking with what Alberta farmers grow.",
+  "announcement": "",
+  "address": {
+    "street": "5600 19 St SW",
+    "city": "Calgary",
+    "province": "AB",
+    "postal": "T3E 8G5",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Chefs+N+Farmers+5600+19+St+SW+Calgary+AB"
+  },
+  "phone": "+1 403 764 7449",
+  "phoneDisplay": "403 764 7449",
+  "email": "info@chefsfarmers.ca",
+  "social": {
+    "instagram": "",
+    "facebook": ""
+  },
+  "hours": [
+    { "day": "Monday", "open": [] },
+    { "day": "Tuesday", "open": [["11:00", "22:00"]] },
+    { "day": "Wednesday", "open": [["11:00", "22:00"]] },
+    { "day": "Thursday", "open": [["11:00", "22:00"]] },
+    { "day": "Friday", "open": [["11:00", "22:00"]] },
+    { "day": "Saturday", "open": [["08:30", "13:00"], ["16:00", "22:00"]] },
+    { "day": "Sunday", "open": [["08:30", "13:00"]] }
+  ],
+  "closures": []
+}

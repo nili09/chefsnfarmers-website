@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+---
+<Base title="Order for pickup" description="Order from Chefs N Farmers for pickup in Calgary." current="">
+  <section class="wrap page-head"><h1 class="display">Order for pickup</h1></section>
+  <section class="section wrap"><div class="grid"><div class="c-5-12">
+    <p class="h2">Call ahead and we'll have it ready.</p>
+    <p>Phone <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a> to order from our <a href="/menu/">menu</a> for pickup. Online ordering is coming soon.</p>
+  </div></div></section>
+</Base>
+<style>.page-head { padding-block: var(--s8) var(--s4); }</style>

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import story from '../content/story.json';
+---
+<Base title="Our story" description="Chefs N Farmers is a chef-led neighbourhood restaurant in southwest Calgary, cooking with Alberta producers." current="/story/">
+  <section class="wrap page-head"><div class="grid"><h1 class="display c-1-8">{story.headline}</h1></div></section>
+  <section class="section wrap">
+    <div class="grid">
+      <div class="c-5-12 flow">
+        <p class="h2">{story.intro}</p>
+        <p>{story.room}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap">
+    <div class="grid">
+      <div class="c-1-4"><p class="eyebrow">The chef</p><h2>{story.chef.name}</h2><p class="muted">{story.chef.role}</p></div>
+      <div class="c-5-12">
+        {story.chef.bio ? <p>{story.chef.bio}</p> : <p class="muted"><em>Varun's story goes here. Add a few lines about his training, where he's cooked, and why he opened Chefs N Farmers.</em></p>}
+      </div>
+    </div>
+  </section>
+  {story.farms.length > 0 && (
+    <section class="section wrap">
+      <div class="grid">
+        <div class="c-1-4"><p class="eyebrow">Where the food comes from</p><h2>Our farmers</h2></div>
+        <ul class="c-5-12 farms">
+          {story.farms.map((f) => (<li><h3>{f.name}</h3>{f.detail && <p class="muted">{f.detail}</p>}</li>))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .page-head { padding-block: var(--s8) var(--s4); }
+  .flow p + p { margin-top: var(--s2); }
+  .farms { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  @media (min-width: 600px) { .farms { grid-template-columns: 1fr 1fr; } }
+</style>

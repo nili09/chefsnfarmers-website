@@ -1,0 +1,8 @@
+{
+  "intro": "Birthdays, team dinners, rehearsal dinners and catered events. Tell us the date, the number of guests and roughly what you'd like to spend, and we'll come back with a menu.",
+  "capacity": "",
+  "options": [
+    { "title": "Private and semi-private dining", "description": "Group dinners in the restaurant with a set menu built around the season." },
+    { "title": "Catering", "description": "Food from our kitchen for your office, home or venue in Calgary." }
+  ]
+}

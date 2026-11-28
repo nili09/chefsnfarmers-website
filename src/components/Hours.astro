@@ -1,0 +1,25 @@
+---
+import site from '../content/site.json';
+import { fmtRanges } from '../lib/hours.js';
+---
+<dl class="hours">
+  {site.hours.map((d) => (
+    <div class="hours__row" data-day={d.day}>
+      <dt>{d.day}</dt>
+      <dd>{fmtRanges(d.open)}</dd>
+    </div>
+  ))}
+</dl>
+<script>
+  const today = new Intl.DateTimeFormat('en-CA', { weekday: 'long', timeZone: 'America/Edmonton' }).format(new Date());
+  document.querySelectorAll(`.hours__row[data-day="${today}"]`).forEach((el) => el.classList.add('is-today'));
+</script>
+<style>
+  .hours { margin: 0; display: grid; }
+  .hours__row { display: flex; justify-content: space-between; gap: var(--s2); padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .hours dt, .hours dd { margin: 0; }
+  .hours dd { color: var(--ink-2); font-variant-numeric: tabular-nums; text-align: right; }
+  .hours__row.is-today dt { font-weight: 600; }
+  .hours__row.is-today dt::after { content: ' · Today'; font-weight: 400; color: var(--saffron-ink); }
+  .hours__row.is-today dd { color: var(--ink); }
+</style>

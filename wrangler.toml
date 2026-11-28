@@ -1,0 +1,15 @@
+name = "chefsnfarmers-website"
+main = "worker/index.js"
+compatibility_date = "2024-11-01"
+assets = { directory = "./dist", binding = "ASSETS" }
+
+# Set these as secrets in the Cloudflare dashboard (do not commit real values):
+#   NOTIFY_TO     = the inbox that receives bookings (e.g. info@chefsfarmers.ca)
+#   NOTIFY_FROM   = a from-address on the chefsfarmers.ca domain
+#   RESEND_API_KEY = optional; without it the Worker uses MailChannels
+#
+# Optional D1 database to store submissions (see db/schema.sql):
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "chefsnfarmers"
+# database_id = "..."

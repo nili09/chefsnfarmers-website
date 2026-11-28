@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../content/site.json';
+
+const { title, description = site.tagline, current = '' } = Astro.props;
+const fullTitle = title ? `${title} · Chefs N Farmers, Calgary` : 'Chefs N Farmers · Restaurant in southwest Calgary';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const dayCodes = { Monday: 'Mo', Tuesday: 'Tu', Wednesday: 'We', Thursday: 'Th', Friday: 'Fr', Saturday: 'Sa', Sunday: 'Su' };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  url: 'https://chefsfarmers.ca/',
+  telephone: site.phone,
+  email: site.email,
+  servesCuisine: ['Canadian', 'Contemporary Canadian'],
+  priceRange: '$$',
+  acceptsReservations: 'True',
+  menu: 'https://chefsfarmers.ca/menu/',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.province,
+    postalCode: site.address.postal,
+    addressCountry: 'CA',
+  },
+  openingHoursSpecification: site.hours.flatMap((d) =>
+    d.open.map(([opens, closes]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${d.day}`, opens, closes }))
+  ),
+};
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f7f4ee" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content="Chefs N Farmers" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="visually-hidden" href="#main">Skip to content</a>
+    <Header current={current} />
+    {site.announcement && <p class="announce"><span class="wrap">{site.announcement}</span></p>}
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Progressive enhancement for forms marked data-ajax: submit without leaving the page.
+      document.querySelectorAll('form[data-ajax]').forEach((form) => {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const status = form.querySelector('.form-status');
+          const button = form.querySelector('button[type="submit"]');
+          button.disabled = true;
+          status.textContent = 'Sending…';
+          try {
+            const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+            form.reset();
+            status.textContent = data.message || 'Thank you.';
+          } catch (err) {
+            status.textContent = `${err.message} Please call us instead.`;
+          } finally {
+            button.disabled = false;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+<style is:global>
+  .announce { margin: 0; background: var(--ink); color: var(--paper); font-size: var(--small); padding: 10px 0; text-align: center; max-width: none; }
+</style>

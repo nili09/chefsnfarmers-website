@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../content/menus.json';
+const menus = data.menus.filter((m) => m.sections.length > 0);
+const labels = { vegetarian: 'V', vegan: 'VG', 'gluten-free': 'GF' };
+---
+<Base title="Menu" description="Our seasonal menu: weekend brunch, lunch and dinner, kids' menu and bar. Prices in Canadian dollars." current="/menu/">
+  <section class="wrap page-head">
+    <h1 class="display">Menu</h1>
+    <nav class="menu-tabs" aria-label="Menus">
+      {menus.map((m) => <a href={`#${m.id}`}>{m.title}</a>)}
+    </nav>
+  </section>
+
+  {menus.map((m) => (
+    <section class="section wrap" id={m.id}>
+      <div class="grid">
+        <div class="c-1-4 menu__title">
+          <h2>{m.title}</h2>
+          {m.served && <p class="muted small">{m.served}</p>}
+        </div>
+        <div class="c-5-12 menu__body">
+          {m.sections.map((s) => (
+            <div class="menu__section">
+              <h3 class="eyebrow">{s.title}</h3>
+              <ul class="menu__items">
+                {s.items.map((i) => (
+                  <li>
+                    <div class="menu__row">
+                      <span class="menu__name">{i.name}{i.diet && i.diet.length > 0 && <span class="menu__diet" title={i.diet.join(', ')}>{i.diet.map((d) => labels[d] || d).join(' ')}</span>}</span>
+                      <span class="menu__price">{i.price}</span>
+                    </div>
+                    {i.description && <p class="muted">{i.description}</p>}
+                  </li>
+                ))}
+              </ul>
+              {s.addons && <p class="small muted menu__addons">{s.addons}</p>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap">
+    <p class="small muted">Prices in Canadian dollars, before GST and gratuity. V vegetarian, VG vegan, GF gluten-free. Please tell your server about any allergies.</p>
+  </section>
+</Base>
+<style>
+  .page-head { padding-block: var(--s8) var(--s6); }
+  .menu-tabs { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s4); }
+  .menu-tabs a { text-decoration: none; border: 1px solid var(--ink); border-radius: 999px; padding: 8px 16px; }
+  .menu-tabs a:hover { background: var(--ink); color: var(--paper); }
+  @media (min-width: 800px) { .menu__title { position: sticky; top: 112px; align-self: start; } }
+  .menu__section + .menu__section { margin-top: var(--s8); }
+  .menu__items { list-style: none; padding: 0; margin: 0; }
+  .menu__items li { padding: var(--s2) 0; border-bottom: 1px solid var(--rule); }
+  .menu__items p { margin: 4px 0 0; }
+  .menu__row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); }
+  .menu__name { font-family: var(--serif); font-size: 1.3125rem; line-height: 1.25; }
+  .menu__diet { font-family: var(--sans); font-size: 0.6875rem; letter-spacing: 0.06em; margin-left: 8px; color: var(--field); vertical-align: middle; }
+  .menu__price { font-variant-numeric: tabular-nums; }
+  .menu__addons { margin-top: var(--s2); }
+</style>

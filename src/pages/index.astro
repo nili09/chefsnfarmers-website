@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+import specials from '../content/specials.json';
+import story from '../content/story.json';
+import { fmtRanges } from '../lib/hours.js';
+---
+<Base>
+  <section class="hero wrap">
+    <div class="grid">
+      <h1 class="display c-1-8">Chef-led cooking with what Alberta farmers grow.</h1>
+      <div class="c-9-12 hero__side">
+        <p class="hero__today" data-today hidden></p>
+        <p class="muted">{site.address.street}, {site.address.city}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/book/">Book a table</a>
+          <a class="btn" href="/menu/">See the menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {specials.items.length > 0 && (
+    <section class="section wrap">
+      <div class="grid">
+        <div class="c-1-4"><p class="eyebrow">This week</p><h2>Specials</h2></div>
+        <ul class="c-5-12 specials">
+          {specials.items.map((s) => (
+            <li>
+              <div class="specials__head"><h3>{s.name}</h3>{s.price && <span class="price">{s.price}</span>}</div>
+              {s.description && <p class="muted">{s.description}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section wrap">
+    <div class="grid">
+      <div class="c-1-4"><p class="eyebrow">The kitchen</p></div>
+      <div class="c-5-12">
+        <p class="h2 lede">{story.intro}</p>
+        <a href="/story/">Meet Varun and our farmers</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <ul class="doors">
+      <li><a href="/menu/"><span class="eyebrow">01</span><span class="h2">Menu</span><span class="muted">Brunch on weekends, lunch and dinner all week, a full bar.</span></a></li>
+      <li><a href="/private-dining/"><span class="eyebrow">02</span><span class="h2">Private dining and catering</span><span class="muted">Birthdays, team dinners, and food for your event.</span></a></li>
+      <li><a href="/events/"><span class="eyebrow">03</span><span class="h2">Events</span><span class="muted">Dinners with the farmers we cook with.</span></a></li>
+    </ul>
+  </section>
+</Base>
+
+<script define:vars={{ hours: site.hours }}>
+  const fmt = (t) => { const [h, m] = t.split(':').map(Number); const s = h >= 12 ? 'pm' : 'am'; const h12 = h % 12 || 12; return m ? `${h12}:${String(m).padStart(2, '0')} ${s}` : `${h12} ${s}`; };
+  const parts = new Intl.DateTimeFormat('en-CA', { weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Edmonton' }).formatToParts(new Date());
+  const day = parts.find((p) => p.type === 'weekday').value;
+  const now = `${parts.find((p) => p.type === 'hour').value}:${parts.find((p) => p.type === 'minute').value}`;
+  const today = hours.find((d) => d.day === day);
+  const el = document.querySelector('[data-today]');
+  if (today && el) {
+    const current = today.open.find(([a, b]) => now >= a && now < b);
+    const next = today.open.find(([a]) => now < a);
+    el.textContent = current ? `Open now until ${fmt(current[1])}` : next ? `Opens today at ${fmt(next[0])}` : 'Closed for the rest of today';
+    el.hidden = false;
+  }
+</script>
+
+<style>
+  .hero { padding-block: var(--s8) var(--s12); }
+  @media (min-width: 1040px) { .hero { padding-block: var(--s12) var(--s16); } }
+  .hero__side { align-self: end; display: grid; gap: var(--s2); }
+  .hero__side p { margin: 0; }
+  .hero__today { font-weight: 560; }
+  .hero__today::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); margin-right: 8px; vertical-align: middle; }
+  .lede { max-width: 30ch; margin-bottom: var(--s3); }
+  .specials { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+  .specials li { border-bottom: 1px solid var(--rule); padding-bottom: var(--s2); }
+  .specials__head { display: flex; justify-content: space-between; gap: var(--s2); }
+  .price { font-variant-numeric: tabular-nums; }
+  .doors { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gutter-inner); }
+  @media (min-width: 800px) { .doors { grid-template-columns: repeat(3, 1fr); } }
+  .doors a { display: grid; gap: var(--s2); align-content: start; min-height: 240px; padding: var(--s3); background: var(--paper-2); text-decoration: none; transition: background-color .2s ease; }
+  .doors a:hover { background: var(--saffron); }
+  .doors .eyebrow { margin: 0; }
+</style>

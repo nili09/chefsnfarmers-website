@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chefsfarmers.ca/sitemap-index.xml

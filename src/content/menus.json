@@ -1,0 +1,102 @@
+{
+  "note": "Prices in CAD. 'diet' can hold: vegetarian, vegan, gluten-free. Only add a diet label Varun has confirmed.",
+  "menus": [
+    {
+      "id": "all-day",
+      "title": "All day",
+      "served": "Tuesday to Friday from 11, Saturday from 4",
+      "sections": [
+        {
+          "title": "Greens",
+          "addons": "Add blackened organic chicken 7 · pan-seared salmon 10 · spiced tofu steak 6",
+          "items": [
+            { "name": "Twisted Caesar", "price": "17", "description": "Romaine and kale, herb baguette croutons, bacon, pickled egg, parmesan", "diet": [] },
+            { "name": "Farmer's superfood bowl", "price": "18", "description": "Greens, avocado, cherry tomato, cucumber, sunflower seeds, dried cranberry, quinoa, goat cheese, beets, apple cider and honey vinaigrette", "diet": [] },
+            { "name": "Arugula salad", "price": "17", "description": "Roasted squash, tri-colour beets, hemp seeds, parmesan, citrus vinaigrette", "diet": [] }
+          ]
+        },
+        {
+          "title": "Soup",
+          "items": [
+            { "name": "Soup of the day", "price": "10", "description": "Ask your server. Add buttered cheese crostini 2.50", "diet": [] }
+          ]
+        },
+        {
+          "title": "To start",
+          "addons": "Add spicy beef 6 · blackened chicken breast 7",
+          "items": [
+            { "name": "Chicken wings", "price": "18", "description": "Hot, salt and pepper, gochujang, mango habanero, Greek or house scorching hot. Served with ranch", "diet": [] },
+            { "name": "Truffle fries", "price": "12", "description": "Hand-cut fries, white truffle oil, parmesan, garlic aioli", "diet": [] },
+            { "name": "Smoked lamb barbacoa taco", "price": "14", "description": "Smoked lamb, guacamole, cabbage slaw, cilantro, pickled onion, roasted tomatillo salsa", "diet": [] },
+            { "name": "Fish taco", "price": "10", "description": "Beer-battered fish, guacamole, cabbage slaw, cilantro, capers, pickled onion, roasted tomatillo salsa", "diet": [] },
+            { "name": "Porcini arancini", "price": "14", "description": "Mushroom risotto, cherry tomato relish, ricotta, pesto", "diet": [] },
+            { "name": "Crispy calamari", "price": "18", "description": "Fresh jalapeño, capers, olives, chipotle mayo", "diet": [] },
+            { "name": "Italian meatballs", "price": "16", "description": "House meatballs, cherry tomato relish, ricotta, pesto", "diet": [] },
+            { "name": "Baked nachos", "price": "15", "description": "Corn chips, cheese, tomato, jalapeño, black olives, green onion, sour cream, salsa", "diet": [] }
+          ]
+        },
+        {
+          "title": "Bowls",
+          "items": [
+            { "name": "Tuna poke", "price": "23", "description": "Marinated tuna, jasmine rice, mango, cucumber, avocado, pickled ginger, radish, nori", "diet": [] },
+            { "name": "Silken tofu poke", "price": "21", "description": "Marinated silken tofu, jasmine rice, mango, cucumber, avocado, pickled ginger, radish, nori", "diet": [] },
+            { "name": "Loaded chili and chips", "price": "18", "description": "House beef chili, sour cream, mushrooms, cheese curds, crispy fries", "diet": [] },
+            { "name": "Classic poutine", "price": "13", "description": "Crispy fries, Quebec cheese curds, house beef gravy", "diet": [] },
+            { "name": "Spaghetti Bolognese", "price": "21", "description": "House beef Bolognese", "diet": [] }
+          ]
+        },
+        {
+          "title": "Sandwiches and burgers",
+          "items": [
+            { "name": "Habanero chicken sandwich", "price": "20", "description": "Buttermilk fried chicken, house habanero spice, cider slaw, gouda", "diet": [] },
+            { "name": "Italian chicken sub", "price": "20", "description": "Seared chicken breast, provolone, double-smoked bacon, avocado, pesto mayo, lettuce, tomato", "diet": [] },
+            { "name": "The Star", "price": "21", "description": "14-hour braised AAA Alberta beef brisket, chipotle mayo, cheddar, cider slaw", "diet": [] },
+            { "name": "Cheeseburger", "price": "17", "description": "Bacon, cheddar, lettuce, tomato, onion", "diet": [] },
+            { "name": "C&F burger", "price": "20", "description": "Grass-fed beef, double-smoked bacon jam, lettuce, onion, tomato, garlic mayo", "diet": [] },
+            { "name": "Bison burger", "price": "21", "description": "Bison patty, caramelized onion, prosciutto, provolone, lettuce, tomato, grainy mustard mayo", "diet": [] },
+            { "name": "C&F blend", "price": "21", "description": "Grass-fed beef, veal and pork, cheddar, lettuce, tomato, grainy mustard mayo", "diet": [] },
+            { "name": "Mushroom medley", "price": "19", "description": "Mushroom and bean patty, gouda, roasted jalapeño mayo, lettuce, tomato, onion", "diet": [] }
+          ]
+        },
+        {
+          "title": "Flatbread",
+          "items": [
+            { "name": "C&F flatbread", "price": "19", "description": "Herb butter, wild mushroom, goat cheese, olive oil, balsamic, arugula", "diet": [] }
+          ]
+        },
+        {
+          "title": "Dessert",
+          "items": [
+            { "name": "Dessert of the month", "price": "12", "description": "Ask your server", "diet": [] },
+            { "name": "Ice cream of the month", "price": "7", "description": "Ask your server", "diet": [] },
+            { "name": "Citrus crème brûlée", "price": "12", "description": "", "diet": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kids",
+      "title": "Kids",
+      "served": "All day",
+      "sections": [
+        {
+          "title": "For kids",
+          "items": [
+            { "name": "Banana toast", "price": "6", "description": "Nutella or peanut butter, banana, organic honey", "diet": [] },
+            { "name": "Banana and berry smoothie", "price": "7", "description": "Banana, mixed berries, organic honey, Greek yogurt", "diet": [] },
+            { "name": "Mac and cheese", "price": "12", "description": "Three-cheese sauce", "diet": [] },
+            { "name": "Chicken strips", "price": "14", "description": "Free-range chicken, fries", "diet": [] },
+            { "name": "Quesadilla", "price": "11", "description": "Free-range chicken, white and yellow cheddar, fries", "diet": [] },
+            { "name": "Cheeseburger", "price": "13", "description": "Grass-fed beef, lettuce, cheese, fries", "diet": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brunch",
+      "title": "Weekend brunch",
+      "served": "Saturday and Sunday, 8:30 to 1",
+      "sections": []
+    }
+  ]
+}

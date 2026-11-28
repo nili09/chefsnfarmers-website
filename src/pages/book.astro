@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+import { fmtRanges } from '../lib/hours.js';
+---
+<Base title="Book a table" description="Request a table at Chefs N Farmers in southwest Calgary." current="/book/">
+  <section class="wrap page-head"><h1 class="display">Book a table</h1></section>
+  <section class="section wrap">
+    <div class="grid">
+      <div class="c-1-4">
+        <p>Send us a request and we'll confirm by email or phone. For a party of 8 or more, or for the same day, please call us at <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a>.</p>
+        <p class="eyebrow">Hours</p>
+        <dl class="mini-hours">
+          {site.hours.map((d) => (<div><dt>{d.day}</dt><dd>{fmtRanges(d.open)}</dd></div>))}
+        </dl>
+      </div>
+      <div class="c-5-12">
+        <form class="form" method="post" action="/api/reserve" data-ajax>
+          <div class="row">
+            <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+            <div class="field"><label for="guests">Guests</label><input id="guests" name="guests" type="number" min="1" max="20" required /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="date">Date</label><input id="date" name="date" type="date" required /></div>
+            <div class="field"><label for="time">Time</label><input id="time" name="time" type="time" required /></div>
+          </div>
+          <div class="field"><label for="notes">Anything we should know?</label><textarea id="notes" name="notes"></textarea></div>
+          <label class="check"><input type="checkbox" name="newsletter" value="yes" /> <span>Email me about menus and events too. I can unsubscribe at any time.</span></label>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn--primary" type="submit">Request a table</button>
+          <p class="form-status" role="status"></p>
+          <p class="small muted">We use your details only to handle your booking and, if you tick the box, to email you. See how we handle it below.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .page-head { padding-block: var(--s8) var(--s4); }
+  .mini-hours { display: grid; gap: 4px; }
+  .mini-hours div { display: flex; justify-content: space-between; gap: var(--s2); font-size: var(--small); }
+  .mini-hours dt, .mini-hours dd { margin: 0; } .mini-hours dd { color: var(--ink-2); }
+</style>

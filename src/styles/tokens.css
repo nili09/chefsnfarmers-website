@@ -1,0 +1,41 @@
+/*
+  Chefs N Farmers design tokens.
+  Layout principles (12-column grid, four breakpoints, growing gutters, short type scale,
+  neutral palette with one accent) follow editorial practice; the values and code are our own.
+*/
+:root {
+  /* Colour */
+  --paper: #f7f4ee;
+  --paper-2: #efeae1;
+  --ink: #1a1a1a;
+  --ink-2: #5f5b55;
+  --rule: #dcd6cb;
+  --saffron: #fbb040;      /* from the logo symbol: fills and accents only, never small text */
+  --saffron-ink: #8a5a00;  /* saffron dark enough for text on paper (AA) */
+  --field: #3e5641;        /* sourcing notes */
+
+  /* Type */
+  --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --display: clamp(3rem, 2rem + 5vw, 8rem);
+  --h1: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  --h2: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  --h3: 1.25rem;
+  --body: 1rem;
+  --small: 0.8125rem;
+
+  /* Grid */
+  --columns: 12;
+  --gutter-outer: 16px;
+  --gutter-inner: 12px;
+  --max: 1792px;
+
+  /* Space (8px steps) */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px; --s12: 96px; --s16: 128px;
+}
+
+@media (min-width: 600px)  { :root { --gutter-outer: 20px; --gutter-inner: 16px; } }
+@media (min-width: 800px)  { :root { --gutter-outer: 24px; --gutter-inner: 16px; } }
+@media (min-width: 1040px) { :root { --gutter-outer: 32px; --gutter-inner: 20px; } }
+@media (min-width: 1600px) { :root { --gutter-outer: 48px; --gutter-inner: 24px; } }
