@@ -14,6 +14,9 @@ Everything the restaurant updates day to day lives in `src/content/*.json`. Thes
 - `events.json` — upcoming events.
 - `story.json` — Varun's bio, the list of farms, the room description.
 - `private-dining.json` — private dining and catering copy.
+- `local.json` — the neighbourhood (Altadore / Marda Loop) SEO pages' copy.
+- `site.json` also holds `ordering.squareOnlineUrl` and `giftCards.squareGiftUrl`;
+  paste the Square links there and the Order / Gift card buttons use them.
 
 Also safe: adding images to `public/` and referencing them from content.
 

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+import local from '../content/local.json';
+
+export function getStaticPaths() {
+  const l = JSON.parse(JSON.stringify(local));
+  return l.areas.map((a) => ({ params: { slug: a.slug }, props: { area: a } }));
+}
+const { area } = Astro.props;
+const tel = site.phone.replace(/\s/g, '');
+---
+<Base title={area.title} description={area.intro} current="">
+  <section class="wrap page-head"><div class="grid"><h1 class="display c-1-8">{area.title}</h1></div></section>
+  <section class="section wrap">
+    <div class="grid">
+      <div class="c-1-4">
+        <p class="eyebrow">In the neighbourhood</p>
+        <ul class="area__near">
+          {area.nearby.map((n) => <li>{n}</li>)}
+        </ul>
+      </div>
+      <div class="c-5-12">
+        <p class="h2 lede">{area.intro}</p>
+        <p>{area.blurb}</p>
+        {site.dogFriendly && <p class="muted">Back from River Park with the dog? You're welcome on the patio.</p>}
+        <div class="actions">
+          <a class="btn btn--primary" href="/book/">Book a table</a>
+          <a class="btn btn--ghost" href="/menu/">See the menu</a>
+          <a class="btn btn--ghost" href="/order/">Order for pickup</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .lede { max-width: 30ch; margin-bottom: var(--s3); }
+  .area__near { list-style: none; padding: 0; margin: var(--s2) 0 0; display: grid; gap: 6px; color: var(--ink-2); }
+</style>

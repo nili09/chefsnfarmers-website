@@ -13,12 +13,14 @@ const FORMS = {
   reserve: { table: 'reservations', subject: 'New table request', fields: ['name', 'phone', 'email', 'guests', 'date', 'time', 'notes', 'newsletter'] },
   enquiry: { table: 'enquiries', subject: 'New private dining / catering enquiry', fields: ['name', 'email', 'phone', 'type', 'date', 'guests', 'budget', 'notes'] },
   newsletter: { table: 'subscribers', subject: 'New newsletter sign-up', fields: ['email', 'consent'] },
+  club: { table: 'club', subject: 'New club / birthday sign-up', fields: ['name', 'email', 'phone', 'birthday', 'sms_consent', 'consent'] },
+  rsvp: { table: 'rsvps', subject: 'New event RSVP', fields: ['name', 'email', 'phone', 'event', 'guests', 'consent'] },
 };
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const match = url.pathname.match(/^\/api\/(reserve|enquiry|newsletter)\/?$/);
+    const match = url.pathname.match(/^\/api\/(reserve|enquiry|newsletter|club|rsvp)\/?$/);
     if (match && request.method === 'POST') return handleForm(match[1], request, env);
     if (match) return json({ error: 'Method not allowed.' }, 405);
     return env.ASSETS.fetch(request);
@@ -36,7 +38,7 @@ async function handleForm(kind, request, env) {
   for (const f of spec.fields) data[f] = (form.get(f) || '').toString().trim();
 
   if (!data.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) return json({ error: 'Please enter a valid email.' }, 400);
-  if (kind === 'newsletter' && data.consent !== 'yes') return json({ error: 'Please tick the consent box.' }, 400);
+  if ((kind === 'newsletter' || kind === 'club') && data.consent !== 'yes') return json({ error: 'Please tick the consent box.' }, 400);
 
   const record = { ...data, received_at: new Date().toISOString(), ip: request.headers.get('CF-Connecting-IP') || '' };
 
@@ -49,6 +51,8 @@ async function handleForm(kind, request, env) {
     reserve: "Thanks. We'll confirm your table by email or phone shortly.",
     enquiry: "Thanks. We'll come back to you with a menu and a quote.",
     newsletter: "You're on the list. Welcome.",
+    club: "Welcome to the club. Watch your inbox around your birthday.",
+    rsvp: "You're on the list. See you there.",
   };
   return json({ message: messages[kind] });
 }

@@ -80,5 +80,14 @@
       ]
     }
   ],
-  "closures": []
+  "closures": [],
+  "ordering": {
+    "squareOnlineUrl": "",
+    "note": "Paste your Square Online store URL to send Order buttons there. Blank = call to order."
+  },
+  "giftCards": {
+    "squareGiftUrl": "",
+    "note": "Paste your Square e-gift card URL. Blank = call to buy."
+  },
+  "dogFriendly": true
 }

@@ -5,20 +5,53 @@ const today = new Date().toISOString().slice(0, 10);
 const upcoming = data.items.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' });
 ---
-<Base title="Events" description="Dinners and events at Chefs N Farmers in Calgary." current="/events/">
+<Base title="Events" description="Dinners and events at Chefs N Farmers in Calgary. RSVP to save a spot." current="/events/">
   <section class="wrap page-head"><h1 class="display">Events</h1></section>
   <section class="section wrap">
     {upcoming.length === 0 ? (
-      <div class="grid"><div class="c-5-12"><p class="h2">No events on the calendar right now.</p><p>Follow us or <a href="/book/">book a table</a>. Our next dinner will show up here.</p></div></div>
+      <div class="grid">
+        <div class="c-1-4"><p class="eyebrow">Be first to know</p><h2>No events on the calendar yet</h2></div>
+        <div class="c-5-12">
+          <p>Our next dinner will show up here. Leave your email and you'll be first to hear, and get first dibs on a spot.</p>
+          <form class="form" method="post" action="/api/rsvp" data-ajax>
+            <input type="hidden" name="event" value="Future events interest" />
+            <div class="row">
+              <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name" /></div>
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+            </div>
+            <label class="check"><input type="checkbox" name="consent" value="yes" required /> <span>Email me about upcoming events. I can unsubscribe at any time.</span></label>
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn--primary" type="submit">Keep me posted</button>
+            <p class="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
     ) : (
       <ul class="events">
-        {upcoming.map((e) => (
+        {upcoming.map((e, i) => (
           <li class="events__item">
             <div class="events__date"><span class="eyebrow">{fmtDate(e.date)}</span>{e.time && <span class="muted">{e.time}</span>}</div>
             <div class="events__body">
               <h2>{e.title}</h2>
               {e.description && <p>{e.description}</p>}
-              {e.link && <a class="btn" href={e.link}>{e.cta || 'Reserve a spot'}</a>}
+              <details class="rsvp">
+                <summary class="btn btn--primary rsvp__open">RSVP</summary>
+                <form class="form rsvp__form" method="post" action="/api/rsvp" data-ajax>
+                  <input type="hidden" name="event" value={`${e.title} (${fmtDate(e.date)})`} />
+                  <div class="row">
+                    <div class="field"><label for={`n${i}`}>Name</label><input id={`n${i}`} name="name" required autocomplete="name" /></div>
+                    <div class="field"><label for={`e${i}`}>Email</label><input id={`e${i}`} name="email" type="email" required autocomplete="email" /></div>
+                  </div>
+                  <div class="row">
+                    <div class="field"><label for={`p${i}`}>Phone (optional)</label><input id={`p${i}`} name="phone" type="tel" autocomplete="tel" /></div>
+                    <div class="field"><label for={`g${i}`}>Guests</label><input id={`g${i}`} name="guests" type="number" min="1" value="2" /></div>
+                  </div>
+                  <label class="check"><input type="checkbox" name="consent" value="yes" required /> <span>Email me about this and future events. I can unsubscribe at any time.</span></label>
+                  <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                  <button class="btn btn--primary" type="submit">Save my spot</button>
+                  <p class="form-status" role="status"></p>
+                </form>
+              </details>
             </div>
           </li>
         ))}
@@ -28,7 +61,11 @@ const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { w
 </Base>
 <style>
   .events { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s6); }
-  .events__item { display: grid; gap: var(--s2); padding-bottom: var(--s6); border-bottom: 1px solid var(--rule); }
+  .events__item { display: grid; gap: var(--s3); padding-bottom: var(--s6); border-bottom: 1px solid var(--rule); }
   @media (min-width: 800px) { .events__item { grid-template-columns: 1fr 2fr; gap: var(--gutter-inner); } }
   .events__date { display: grid; gap: 4px; align-content: start; }
+  .rsvp { margin-top: var(--s2); }
+  .rsvp__open { list-style: none; cursor: pointer; }
+  .rsvp__open::-webkit-details-marker { display: none; }
+  .rsvp__form { margin-top: var(--s3); }
 </style>

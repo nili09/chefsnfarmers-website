@@ -1,13 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../content/site.json';
+const tel = site.phone.replace(/\s/g, '');
+const url = site.giftCards?.squareGiftUrl;
 ---
-<Base title="Gift cards" description="Gift cards for Chefs N Farmers in Calgary." current="">
+<Base title="Gift cards" description="Buy a Chefs N Farmers e-gift card online. A dinner in southwest Calgary makes a good gift." current="">
   <section class="wrap page-head"><h1 class="display">Gift cards</h1></section>
   <section class="section wrap"><div class="grid"><div class="c-5-12">
     <p class="h2">A dinner at Chefs N Farmers makes a good gift.</p>
-    <p>Online gift cards are on the way. For now, call us at <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a> or ask on your next visit and we'll set one up.</p>
-    <div class="actions"><a class="btn btn--primary" href="/book/">Book a table</a></div>
+    <p>Send an e-gift card in any amount. It arrives by email and can be used on any visit, for food or drinks.</p>
+    <div class="actions">
+      {url
+        ? <a class="btn btn--primary" href={url} rel="noopener">Buy an e-gift card</a>
+        : <a class="btn btn--primary" href={`tel:${tel}`}>Call to buy a gift card</a>}
+      <a class="btn btn--ghost" href="/book/">Book a table</a>
+    </div>
+    {!url && <p class="small muted">Online gift cards are being switched on. For now, call us at {site.phoneDisplay} and we'll set one up.</p>}
   </div></div></section>
 </Base>
-<style></style>

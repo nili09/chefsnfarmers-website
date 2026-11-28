@@ -51,6 +51,29 @@ import kitchenImg from '../assets/photos/kitchen.jpg';
   </section>
 
   <section class="section wrap">
+    <div class="club-band">
+      <div class="club-band__text">
+        <p class="eyebrow">Join the club</p>
+        <h2 class="club-band__title">A treat on your birthday, and first dibs on events.</h2>
+        <p class="muted">One short email a week with the specials. No spam, unsubscribe any time.</p>
+      </div>
+      <form class="club-band__form" method="post" action="/api/newsletter" data-ajax>
+        <div class="field">
+          <label class="visually-hidden" for="club-email">Email</label>
+          <input id="club-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+        </div>
+        <label class="check"><input type="checkbox" name="consent" value="yes" required /> <span>Email me specials and events. Unsubscribe any time.</span></label>
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="club-band__actions">
+          <button class="btn btn--primary" type="submit">Sign up</button>
+          <a class="btn btn--ghost" href="/club/">Add my birthday too</a>
+        </div>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section wrap">
     <ul class="doors">
       <li><a href="/menu/"><span class="eyebrow">01</span><span class="h2 doors__title">Menu</span><span class="muted">Brunch on weekends, lunch and dinner all week, a full bar.</span><span class="doors__go">View</span></a></li>
       <li><a href="/private-dining/"><span class="eyebrow">02</span><span class="h2 doors__title">Private dining & catering</span><span class="muted">Birthdays, team dinners, and food for your event.</span><span class="doors__go">Enquire</span></a></li>
@@ -103,4 +126,10 @@ import kitchenImg from '../assets/photos/kitchen.jpg';
   .doors .eyebrow { margin: 0; color: var(--saffron); }
   .doors__title { margin-top: 2px; }
   .doors__go { margin-top: auto; font-size: var(--small); color: var(--saffron-2); }
+
+  .club-band { display: grid; gap: var(--s5); background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: var(--s6); }
+  @media (min-width: 900px) { .club-band { grid-template-columns: 1fr 1fr; gap: var(--s8); align-items: center; } }
+  .club-band__title { max-width: 18ch; margin-bottom: var(--s2); }
+  .club-band__form { display: grid; gap: var(--s2); max-width: 420px; }
+  .club-band__actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s1); }
 </style>

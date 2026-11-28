@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Join the club" description="Join the Chefs N Farmers club for a birthday treat, first dibs on events, and our weeknight specials." current="/club/">
+  <section class="wrap page-head"><div class="grid"><h1 class="display c-1-8">Join the club</h1></div></section>
+  <section class="section wrap">
+    <div class="grid">
+      <div class="c-1-4">
+        <p class="h3">A treat on your birthday, first dibs on events, and the week's specials, no more than once a week.</p>
+        <ul class="club__perks">
+          <li>A little something on us around your birthday</li>
+          <li>First to hear about dinners and events</li>
+          <li>One short email a week with the specials, never spam</li>
+        </ul>
+      </div>
+      <div class="c-5-12">
+        <form class="form" method="post" action="/api/club" data-ajax>
+          <div class="row">
+            <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="birthday">Birthday (month and day)</label><input id="birthday" name="birthday" type="text" inputmode="numeric" placeholder="e.g. 14 Mar" autocomplete="bday" /></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+            <div class="field"><label for="phone">Mobile (optional, for the odd same-day offer)</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+          </div>
+          <label class="check"><input type="checkbox" name="consent" value="yes" required /> <span>Yes, Chefs N Farmers can email me about specials, events and my birthday treat. I can unsubscribe at any time.</span></label>
+          <label class="check"><input type="checkbox" name="sms_consent" value="yes" /> <span>Optional: text me the occasional same-day offer. Reply STOP any time.</span></label>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn--primary" type="submit">Join the club</button>
+          <p class="form-status" role="status"></p>
+          <p class="small muted">We only message people who opt in, every message names us and carries an unsubscribe. See our hours and contact in the footer.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .club__perks { list-style: none; padding: 0; margin: var(--s4) 0 0; display: grid; gap: var(--s2); }
+  .club__perks li { padding-left: var(--s3); position: relative; color: var(--ink-2); }
+  .club__perks li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); }
+</style>

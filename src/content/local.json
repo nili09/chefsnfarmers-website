@@ -1,0 +1,21 @@
+{
+  "note": "Local SEO pages. Each targets a neighbourhood search like 'restaurant in Altadore'.",
+  "areas": [
+    {
+      "slug": "restaurant-altadore",
+      "area": "Altadore",
+      "title": "Restaurant in Altadore",
+      "intro": "Chefs N Farmers is a neighbourhood restaurant in Altadore, southwest Calgary, a short walk from River Park, Sandy Beach and the Glenmore Reservoir. Chef-led cooking with Alberta producers, for brunch, lunch and dinner.",
+      "nearby": ["River Park", "Sandy Beach", "Glenmore Reservoir", "Marda Loop"],
+      "blurb": "After a walk along the river or a morning at the off-leash park, come in for brunch on the weekend or an easy dinner through the week. We're a few minutes from Marda Loop, tucked into the Altadore streets at 5600 19 St SW."
+    },
+    {
+      "slug": "restaurant-marda-loop",
+      "area": "Marda Loop",
+      "title": "Restaurant near Marda Loop",
+      "intro": "Looking for a restaurant near Marda Loop? Chefs N Farmers is minutes away in Altadore, serving chef-led Canadian cooking with Alberta beef, bison and local produce, from weekend brunch to weeknight dinner.",
+      "nearby": ["Marda Loop", "Garrison Woods", "River Park", "Altadore"],
+      "blurb": "Just south of the Marda Loop shops and 33rd Avenue, we're the neighbourhood table for a long lunch, a team dinner, or a quiet weeknight. Book a table or order ahead for pickup."
+    }
+  ]
+}
