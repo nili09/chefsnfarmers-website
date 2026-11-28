@@ -119,6 +119,10 @@ import brunchToast from '../assets/photos/brunch-toast.jpg';
 <style>
   .hero { position: relative; min-height: min(90vh, 820px); display: flex; align-items: flex-end; isolation: isolate; }
   .hero :global(.hero__bg) { position: absolute; inset: 0; z-index: -1; }
+  /* On a narrow portrait crop, bias toward the lit sign on the right so the
+     restaurant name shows instead of just the aforza banner in the centre. */
+  .hero :global(.hero__bg img) { object-position: 70% 58%; }
+  @media (min-width: 800px) { .hero :global(.hero__bg img) { object-position: center; } }
   .hero__in { position: relative; padding-block: var(--s10) var(--s10); display: grid; gap: var(--s3); }
   .hero__eyebrow { margin: 0; }
   .hero__title { max-width: 18ch; }
