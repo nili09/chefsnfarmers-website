@@ -18,3 +18,6 @@ const url = site.ordering?.squareOnlineUrl;
     {!url && <p class="small muted">Online ordering is being switched on. For now, call us at {site.phoneDisplay} to order for pickup.</p>}
   </div></div></section>
 </Base>
+<style>
+  .actions + .small { margin-top: var(--s3); }
+</style>
