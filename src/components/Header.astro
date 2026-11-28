@@ -1,5 +1,5 @@
 ---
-const { current = '' } = Astro.props;
+const { current = '', variant = 'solid' } = Astro.props;
 const nav = [
   { href: '/menu/', label: 'Menu' },
   { href: '/events/', label: 'Events' },
@@ -7,10 +7,10 @@ const nav = [
   { href: '/story/', label: 'Our story' },
 ];
 ---
-<header class="hdr">
+<header class:list={['hdr', variant === 'overlay' && 'hdr--overlay']}>
   <div class="wrap hdr__in">
     <a class="hdr__logo" href="/" aria-label="Chefs N Farmers, home">
-      <img src="/brand/wordmark-dark.png" alt="Chefs N Farmers" width="1600" height="156" />
+      <img src="/brand/wordmark-light.png" alt="Chefs N Farmers" width="1600" height="156" />
     </a>
     <nav class="hdr__nav" aria-label="Main">
       <ul>
@@ -24,18 +24,20 @@ const nav = [
 </header>
 
 <style>
-  .hdr { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
-  .hdr__in { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s2); min-height: 64px; }
-  .hdr__logo img { width: min(240px, 52vw); height: auto; }
+  .hdr { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+  .hdr--overlay { position: absolute; left: 0; right: 0; background: transparent; border-bottom: 0; }
+  .hdr__in { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s2); min-height: var(--header-h); }
+  .hdr__logo img { width: min(220px, 50vw); height: auto; }
   .hdr__nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter-outer) * -1); padding-inline: var(--gutter-outer); }
+  .hdr__nav::-webkit-scrollbar { display: none; }
   .hdr__nav ul { display: flex; gap: var(--s3); list-style: none; margin: 0; padding: 0 0 var(--s2); white-space: nowrap; }
-  .hdr__nav a { text-decoration: none; font-size: 0.9375rem; }
+  .hdr__nav a { text-decoration: none; font-size: 0.9375rem; color: var(--ink); }
   .hdr__nav a[aria-current='page'], .hdr__nav a:hover { text-decoration: underline; text-decoration-color: var(--saffron); text-decoration-thickness: 2px; }
-  .hdr__book { min-height: 40px; padding: 0 var(--s2); font-size: 0.9375rem; }
+  .hdr__book { min-height: 42px; padding: 0 var(--s2); font-size: 0.9375rem; }
   @media (min-width: 1040px) {
-    .hdr__in { grid-template-columns: auto 1fr auto; min-height: 80px; gap: var(--s4); }
-    .hdr__logo img { width: 280px; }
+    .hdr__in { grid-template-columns: auto 1fr auto; gap: var(--s6); }
+    .hdr__logo img { width: 260px; }
     .hdr__nav { grid-column: auto; grid-row: auto; margin: 0; padding: 0; }
-    .hdr__nav ul { padding: 0; justify-content: center; gap: var(--s4); }
+    .hdr__nav ul { padding: 0; justify-content: center; gap: var(--s5); }
   }
 </style>

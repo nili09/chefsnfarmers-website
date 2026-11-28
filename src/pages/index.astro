@@ -3,19 +3,17 @@ import Base from '../layouts/Base.astro';
 import site from '../content/site.json';
 import specials from '../content/specials.json';
 import story from '../content/story.json';
-import { fmtRanges } from '../lib/hours.js';
 ---
-<Base>
-  <section class="hero wrap">
-    <div class="grid">
-      <h1 class="display c-1-8">Chef-led cooking with what Alberta farmers grow.</h1>
-      <div class="c-9-12 hero__side">
-        <p class="hero__today" data-today hidden></p>
-        <p class="muted">{site.address.street}, {site.address.city}</p>
-        <div class="actions">
-          <a class="btn btn--primary" href="/book/">Book a table</a>
-          <a class="btn" href="/menu/">See the menu</a>
-        </div>
+<Base padded={false}>
+  <section class="hero" style={`--hero-img: url('${site.heroImage}')`}>
+    <div class="hero__scrim"></div>
+    <div class="wrap hero__in">
+      <p class="eyebrow hero__eyebrow">Restaurant · Southwest Calgary</p>
+      <h1 class="h1 hero__title">Chef-led cooking with what Alberta farmers grow.</h1>
+      <p class="hero__today" data-today hidden></p>
+      <div class="actions hero__cta">
+        <a class="btn btn--primary" href="/book/">Book a table</a>
+        <a class="btn btn--ghost" href="/menu/">See the menu</a>
       </div>
     </div>
   </section>
@@ -41,16 +39,16 @@ import { fmtRanges } from '../lib/hours.js';
       <div class="c-1-4"><p class="eyebrow">The kitchen</p></div>
       <div class="c-5-12">
         <p class="h2 lede">{story.intro}</p>
-        <a href="/story/">Meet Varun and our farmers</a>
+        <a class="link" href="/story/">Meet Varun and our farmers</a>
       </div>
     </div>
   </section>
 
   <section class="section wrap">
     <ul class="doors">
-      <li><a href="/menu/"><span class="eyebrow">01</span><span class="h2">Menu</span><span class="muted">Brunch on weekends, lunch and dinner all week, a full bar.</span></a></li>
-      <li><a href="/private-dining/"><span class="eyebrow">02</span><span class="h2">Private dining and catering</span><span class="muted">Birthdays, team dinners, and food for your event.</span></a></li>
-      <li><a href="/events/"><span class="eyebrow">03</span><span class="h2">Events</span><span class="muted">Dinners with the farmers we cook with.</span></a></li>
+      <li><a href="/menu/"><span class="eyebrow">01</span><span class="h2 doors__title">Menu</span><span class="muted">Brunch on weekends, lunch and dinner all week, a full bar.</span><span class="doors__go">View</span></a></li>
+      <li><a href="/private-dining/"><span class="eyebrow">02</span><span class="h2 doors__title">Private dining & catering</span><span class="muted">Birthdays, team dinners, and food for your event.</span><span class="doors__go">Enquire</span></a></li>
+      <li><a href="/events/"><span class="eyebrow">03</span><span class="h2 doors__title">Events</span><span class="muted">Dinners with the farmers we cook with.</span><span class="doors__go">See dates</span></a></li>
     </ul>
   </section>
 </Base>
@@ -71,20 +69,28 @@ import { fmtRanges } from '../lib/hours.js';
 </script>
 
 <style>
-  .hero { padding-block: var(--s8) var(--s12); }
-  @media (min-width: 1040px) { .hero { padding-block: var(--s12) var(--s16); } }
-  .hero__side { align-self: end; display: grid; gap: var(--s2); }
-  .hero__side p { margin: 0; }
-  .hero__today { font-weight: 560; }
-  .hero__today::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); margin-right: 8px; vertical-align: middle; }
-  .lede { max-width: 30ch; margin-bottom: var(--s3); }
+  .hero { position: relative; min-height: min(88vh, 760px); display: flex; align-items: flex-end; background: var(--hero-img) center / cover no-repeat, var(--bg); }
+  .hero__scrim { position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent) 0%, color-mix(in srgb, var(--bg) 45%, transparent) 45%, color-mix(in srgb, var(--bg) 30%, transparent) 100%); }
+  .hero__in { position: relative; padding-block: var(--s10) var(--s10); display: grid; gap: var(--s3); }
+  .hero__eyebrow { margin: 0; }
+  .hero__title { max-width: 18ch; }
+  @media (min-width: 800px) { .hero__title { max-width: 16ch; } .hero__in { padding-bottom: var(--s12); } }
+  .hero__today { margin: 0; font-weight: 560; font-size: var(--small); display: inline-flex; align-items: center; gap: 8px; }
+  .hero__today::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); }
+  .hero__cta { margin-top: var(--s1); }
+
+  .lede { max-width: 28ch; margin-bottom: var(--s3); }
+  .link { text-decoration: underline; text-decoration-color: var(--saffron); text-underline-offset: 0.25em; }
   .specials { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
   .specials li { border-bottom: 1px solid var(--rule); padding-bottom: var(--s2); }
-  .specials__head { display: flex; justify-content: space-between; gap: var(--s2); }
+  .specials__head { display: flex; justify-content: space-between; gap: var(--s2); align-items: baseline; }
   .price { font-variant-numeric: tabular-nums; }
+
   .doors { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gutter-inner); }
   @media (min-width: 800px) { .doors { grid-template-columns: repeat(3, 1fr); } }
-  .doors a { display: grid; gap: var(--s2); align-content: start; min-height: 240px; padding: var(--s3); background: var(--paper-2); text-decoration: none; transition: background-color .2s ease; }
-  .doors a:hover { background: var(--saffron); }
-  .doors .eyebrow { margin: 0; }
+  .doors a { display: grid; gap: var(--s2); align-content: start; min-height: 230px; padding: var(--s4); background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; text-decoration: none; transition: border-color .2s ease, background-color .2s ease; }
+  .doors a:hover { border-color: var(--saffron); background: var(--surface-2); }
+  .doors .eyebrow { margin: 0; color: var(--saffron); }
+  .doors__title { margin-top: 2px; }
+  .doors__go { margin-top: auto; font-size: var(--small); color: var(--saffron-2); }
 </style>

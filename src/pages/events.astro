@@ -27,7 +27,6 @@ const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { w
   </section>
 </Base>
 <style>
-  .page-head { padding-block: var(--s8) var(--s4); }
   .events { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s6); }
   .events__item { display: grid; gap: var(--s2); padding-bottom: var(--s6); border-bottom: 1px solid var(--rule); }
   @media (min-width: 800px) { .events__item { grid-template-columns: 1fr 2fr; gap: var(--gutter-inner); } }

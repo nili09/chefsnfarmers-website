@@ -1,6 +1,8 @@
 {
   "name": "Chefs N Farmers",
   "tagline": "Chef-led cooking with what Alberta farmers grow.",
+  "heroImage": "/brand/hero-placeholder.jpg",
+  "heroImageAlt": "",
   "announcement": "",
   "address": {
     "street": "5600 19 St SW",
@@ -17,13 +19,68 @@
     "facebook": ""
   },
   "hours": [
-    { "day": "Monday", "open": [] },
-    { "day": "Tuesday", "open": [["11:00", "22:00"]] },
-    { "day": "Wednesday", "open": [["11:00", "22:00"]] },
-    { "day": "Thursday", "open": [["11:00", "22:00"]] },
-    { "day": "Friday", "open": [["11:00", "22:00"]] },
-    { "day": "Saturday", "open": [["08:30", "13:00"], ["16:00", "22:00"]] },
-    { "day": "Sunday", "open": [["08:30", "13:00"]] }
+    {
+      "day": "Monday",
+      "open": []
+    },
+    {
+      "day": "Tuesday",
+      "open": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "open": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ]
+    },
+    {
+      "day": "Thursday",
+      "open": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ]
+    },
+    {
+      "day": "Friday",
+      "open": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ]
+    },
+    {
+      "day": "Saturday",
+      "open": [
+        [
+          "08:30",
+          "13:00"
+        ],
+        [
+          "16:00",
+          "22:00"
+        ]
+      ]
+    },
+    {
+      "day": "Sunday",
+      "open": [
+        [
+          "08:30",
+          "13:00"
+        ]
+      ]
+    }
   ],
   "closures": []
 }

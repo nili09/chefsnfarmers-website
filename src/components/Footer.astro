@@ -2,56 +2,70 @@
 import site from '../content/site.json';
 import Hours from './Hours.astro';
 const year = new Date().getFullYear();
+const tel = site.phone.replace(/\s/g, '');
 ---
 <footer class="ftr">
-  <div class="wrap grid">
-    <div class="c-1-4">
-      <img class="ftr__sym" src="/brand/symbol.png" alt="" width="400" height="495" loading="lazy" />
-      <p class="h2 ftr__line">{site.tagline}</p>
+  <div class="wrap">
+    <div class="ftr__top">
+      <a class="ftr__brand" href="/" aria-label="Chefs N Farmers, home">
+        <img src="/brand/symbol.png" alt="" width="400" height="495" loading="lazy" />
+        <span class="h2 ftr__line">{site.tagline}</span>
+      </a>
+      <a class="btn btn--primary ftr__book" href="/book/">Book a table</a>
     </div>
-    <div class="c-5-12 ftr__cols">
-      <div>
+
+    <div class="ftr__cols">
+      <div class="ftr__col">
         <p class="eyebrow">Visit</p>
         <address>
           <a href={site.address.mapsUrl}>{site.address.street}<br />{site.address.city}, {site.address.province} {site.address.postal}</a>
         </address>
-        <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <div class="actions"><a class="btn btn--primary" href="/book/">Book a table</a></div>
+        <p class="ftr__contact"><a href={`tel:${tel}`}>{site.phoneDisplay}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
-      <div>
+
+      <div class="ftr__col">
         <p class="eyebrow">Hours</p>
         <Hours />
       </div>
-      <div>
+
+      <div class="ftr__col">
         <p class="eyebrow">Stay in touch</p>
         <form class="form ftr__news" method="post" action="/api/newsletter" data-ajax>
           <div class="field">
             <label for="news-email">Email</label>
-            <input id="news-email" name="email" type="email" autocomplete="email" required />
+            <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
           </div>
-          <label class="check"><input type="checkbox" name="consent" value="yes" required /> <span>Yes, Chefs N Farmers can email me about menus and events. I can unsubscribe at any time.</span></label>
+          <label class="check"><input type="checkbox" name="consent" value="yes" required /> <span>Yes, email me about menus and events. I can unsubscribe at any time.</span></label>
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <button class="btn" type="submit">Sign up</button>
+          <button class="btn btn--ghost" type="submit">Sign up</button>
           <p class="form-status" role="status"></p>
         </form>
-        <ul class="ftr__links">
-          {site.social.instagram && <li><a href={site.social.instagram}>Instagram</a></li>}
-          {site.social.facebook && <li><a href={site.social.facebook}>Facebook</a></li>}
-          <li><a href="/gift-cards/">Gift cards</a></li>
-          <li><a href="/order/">Order for pickup</a></li>
-        </ul>
       </div>
     </div>
-    <p class="small muted ftr__legal">© {year} Chefs N Farmers, Calgary, Alberta.</p>
+
+    <div class="ftr__bottom">
+      <p class="small muted">© {year} Chefs N Farmers · Calgary, Alberta</p>
+      <ul class="ftr__links">
+        {site.social.instagram && <li><a href={site.social.instagram}>Instagram</a></li>}
+        {site.social.facebook && <li><a href={site.social.facebook}>Facebook</a></li>}
+        <li><a href="/gift-cards/">Gift cards</a></li>
+        <li><a href="/order/">Order for pickup</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 <style>
-  .ftr { background: var(--paper-2); padding-block: var(--s12) var(--s4); margin-top: var(--s12); }
-  .ftr__sym { width: 56px; margin-bottom: var(--s3); }
-  .ftr__line { max-width: 14ch; }
-  .ftr__cols { display: grid; gap: var(--s6); }
-  @media (min-width: 800px) { .ftr__cols { grid-template-columns: repeat(3, 1fr); gap: var(--gutter-inner); } }
-  address { font-style: normal; margin-bottom: 1em; }
-  .ftr__links { list-style: none; padding: 0; margin: var(--s3) 0 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
-  .ftr__legal { grid-column: 1 / -1; margin-top: var(--s8); padding-top: var(--s3); border-top: 1px solid var(--rule); max-width: none; }
+  .ftr { background: var(--surface); border-top: 1px solid var(--rule); margin-top: var(--s16); padding-block: var(--s10) var(--s5); }
+  .ftr__top { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; justify-content: space-between; padding-bottom: var(--s8); border-bottom: 1px solid var(--rule); }
+  .ftr__brand { display: flex; align-items: center; gap: var(--s3); text-decoration: none; }
+  .ftr__brand img { width: 44px; }
+  .ftr__line { max-width: 20ch; }
+  .ftr__cols { display: grid; gap: var(--s8); padding-block: var(--s8); }
+  @media (min-width: 720px) { .ftr__cols { grid-template-columns: repeat(3, 1fr); gap: var(--s6); } }
+  .ftr__col address { font-style: normal; margin-bottom: var(--s2); }
+  .ftr__contact { margin: 0; }
+  .ftr__news { gap: var(--s2); }
+  .ftr__bottom { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); justify-content: space-between; align-items: center; padding-top: var(--s5); border-top: 1px solid var(--rule); }
+  .ftr__bottom p { margin: 0; }
+  .ftr__links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s3); margin: 0; padding: 0; font-size: var(--small); }
 </style>

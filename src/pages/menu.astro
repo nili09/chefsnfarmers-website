@@ -47,11 +47,10 @@ const labels = { vegetarian: 'V', vegan: 'VG', 'gluten-free': 'GF' };
   </section>
 </Base>
 <style>
-  .page-head { padding-block: var(--s8) var(--s6); }
   .menu-tabs { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s4); }
   .menu-tabs a { text-decoration: none; border: 1px solid var(--ink); border-radius: 999px; padding: 8px 16px; }
   .menu-tabs a:hover { background: var(--ink); color: var(--paper); }
-  @media (min-width: 800px) { .menu__title { position: sticky; top: 112px; align-self: start; } }
+  @media (min-width: 800px) { .menu__title { position: sticky; top: calc(var(--header-h) + var(--s2)); align-self: start; } }
   .menu__section + .menu__section { margin-top: var(--s8); }
   .menu__items { list-style: none; padding: 0; margin: 0; }
   .menu__items li { padding: var(--s2) 0; border-bottom: 1px solid var(--rule); }
