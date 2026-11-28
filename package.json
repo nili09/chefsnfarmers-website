@@ -14,5 +14,8 @@
     "@fontsource-variable/instrument-sans": "5.3.0",
     "@fontsource-variable/newsreader": "5.3.0",
     "astro": "7.4.13"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }
