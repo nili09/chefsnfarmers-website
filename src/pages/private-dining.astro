@@ -15,14 +15,14 @@ import pdImg from '../assets/photos/private-dining.jpg';
 
   <section class="section wrap">
     <div class="grid">
-      <div class="c-1-4">
+      <div class="c-1-5">
         <p>{pd.intro}</p>
         {pd.capacity && <p class="muted">{pd.capacity}</p>}
         <ul class="pd__options">
           {pd.options.map((o) => (<li><h3>{o.title}</h3><p class="muted">{o.description}</p></li>))}
         </ul>
       </div>
-      <div class="c-5-12">
+      <div class="c-7-12b">
         <form class="form" method="post" action="/api/enquiry" data-ajax>
           <div class="row">
             <div class="field"><label for="name">Name</label><input id="name" name="name" required autocomplete="name" /></div>
