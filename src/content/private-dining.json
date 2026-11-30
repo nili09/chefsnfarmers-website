@@ -1,8 +1,8 @@
 {
-  "intro": "Birthdays, team dinners, rehearsal dinners and catered events. Tell us the date, the number of guests and roughly what you'd like to spend, and we'll come back with a menu.",
+  "intro": "We love a full table. Birthdays, team dinners, anniversaries, rehearsal dinners and catered events — tell us the date, the number of guests and roughly what you'd like to spend, and Varun will build a menu around the season. Plenty of occasions have been marked here, from quiet celebrations to wine-paired dinners for a crowd.",
   "capacity": "",
   "options": [
-    { "title": "Private and semi-private dining", "description": "Group dinners in the restaurant with a set menu built around the season." },
-    { "title": "Catering", "description": "Food from our kitchen for your office, home or venue in Calgary." }
+    { "title": "Private and semi-private dining", "description": "Gather your people in the restaurant for a set menu built around what's fresh, with local beer and wine to match." },
+    { "title": "Catering", "description": "Food from our kitchen for your office, home or venue across Calgary, cooked the same way we cook it here." }
   ]
 }
